@@ -1,0 +1,55 @@
+import random
+from games.words import word_list
+word_to_guess = random.choice(word_list)
+
+hangman_art = {0: ("   ",
+                                   "   ",
+                                   "   "),
+                             1: (" o ",
+                                   "   ",
+                                   "   "),
+                             2: (" o ",
+                                   " | ",
+                                   "   "),
+                             3: (" o ",
+                                   "/| ",
+                                   "   "),
+                             4: (" o ",
+                                  "/|\\",
+                                   "   "),
+                              5: (" o ",
+                                   "/|\\",
+                                   "/  "),
+                              6: (" o ",
+                                   "/|\\",
+                                   "/ \\")}
+
+def hangman():
+    wrong_guesses = 0
+    guessed = ["_"] * len(word_to_guess)
+    while wrong_guesses < 6:
+        guess = input("Guess a letter:")
+        found = False
+        for position, letter in enumerate(word_to_guess):
+            if guess in guessed[position]:
+                print("you already guessed the letter")
+                found = False
+            elif guess == letter:
+                print(f"Position: {position}")
+                guessed[position] = letter
+                print(guessed)
+                found = True
+        if found:
+            print("Good guess!")
+        else:
+            for value in hangman_art[wrong_guesses + 1]:
+                 print(value)
+            wrong_guesses = wrong_guesses + 1
+        if "_" not in guessed:
+            print("Congratulations! You won!")
+            break
+        if wrong_guesses == 6:
+            print("no chances left!")
+            break
+
+hangman()
