@@ -1,5 +1,5 @@
 import random
-from games.words import word_list
+from words import word_list
 word_to_guess = random.choice(word_list)
 
 hangman_art = {0: ("   ",
@@ -50,6 +50,7 @@ def hangman():
             break
         if wrong_guesses == 6:
             print("no chances left!")
+            print(f"The word was: {word_to_guess}")
             break
 
 hangman()
