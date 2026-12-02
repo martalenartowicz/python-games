@@ -1,6 +1,6 @@
 import random
-from words import word_list
-word_to_guess = random.choice(word_list)
+from words import space_words
+word_to_guess = random.choice(space_words)
 
 hangman_art = {0: ("   ",
                                    "   ",
