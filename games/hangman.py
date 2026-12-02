@@ -34,6 +34,7 @@ def hangman():
             if guess in guessed[position]:
                 print("you already guessed the letter")
                 found = False
+                break
             elif guess == letter:
                 print(f"Position: {position}")
                 guessed[position] = letter
