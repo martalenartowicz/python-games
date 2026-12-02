@@ -29,19 +29,17 @@ def hangman():
     guessed = ["_"] * len(word_to_guess)
     while wrong_guesses < 6:
         guess = input("Guess a letter:")
+        if guess in guessed:
+            print("you already guessed the letter")
+            continue
         found = False
         for position, letter in enumerate(word_to_guess):
-            if guess in guessed[position]:
-                print("you already guessed the letter")
-                found = False
-                break
-            elif guess == letter:
-                print(f"Position: {position}")
+            if guess == letter:
                 guessed[position] = letter
-                print(guessed)
                 found = True
         if found:
             print("Good guess!")
+            print(guessed)
         else:
             for value in hangman_art[wrong_guesses + 1]:
                  print(value)
